@@ -11,7 +11,7 @@ default:
     - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
       value: cumulative
     - name: OTEL_RESOURCE_ATTRIBUTES
-      value: 'service.name=$(OTEL_SERVICE_NAME),service.namespace=NAME_TO_REPLACE,service.version={{ .Chart.AppVersion }}'
+      value: 'service.name=$(OTEL_SERVICE_NAME),service.namespace=cg-k8s-otel-o11y,service.version={{ .Chart.AppVersion }}'
   # Allows overriding and additions to .Values.default.env
   envOverrides: []
   #  - name: OTEL_K8S_NODE_NAME
@@ -156,7 +156,7 @@ components:
     useDefault:
       env: true
     podAnnotations:
-      instrumentation.opentelemetry.io/service.namespace: "NAME_TO_REPLACE"
+      instrumentation.opentelemetry.io/service.namespace: "cg-k8s-otel-o11y"
     env:
       - name: KAFKA_SERVICE_ADDR
         value: '{{ include "otel-demo.name" . }}-kafka:9092'
@@ -177,7 +177,7 @@ components:
     service:
       port: 8080
     podAnnotations:
-      instrumentation.opentelemetry.io/service.namespace: "NAME_TO_REPLACE"
+      instrumentation.opentelemetry.io/service.namespace: "cg-k8s-otel-o11y"
     env:
       - name: AD_SERVICE_PORT
         value: "8080"
@@ -200,7 +200,7 @@ components:
     service:
       port: 8080
     podAnnotations:
-      instrumentation.opentelemetry.io/service.namespace: "NAME_TO_REPLACE"
+      instrumentation.opentelemetry.io/service.namespace: "cg-k8s-otel-o11y"
     env:
       - name: CART_SERVICE_PORT
         value: "8080"
@@ -229,7 +229,7 @@ components:
     service:
       port: 8080
     podAnnotations:
-      instrumentation.opentelemetry.io/service.namespace: "NAME_TO_REPLACE"
+      instrumentation.opentelemetry.io/service.namespace: "cg-k8s-otel-o11y"
     env:
       - name: CHECKOUT_SERVICE_PORT
         value: "8080"
@@ -268,7 +268,7 @@ components:
     service:
       port: 8080
     podAnnotations:
-      instrumentation.opentelemetry.io/service.namespace: "NAME_TO_REPLACE"
+      instrumentation.opentelemetry.io/service.namespace: "cg-k8s-otel-o11y"
     env:
       - name: CURRENCY_SERVICE_PORT
         value: "8080"
@@ -287,7 +287,7 @@ components:
     service:
       port: 8080
     podAnnotations:
-      instrumentation.opentelemetry.io/service.namespace: "NAME_TO_REPLACE"
+      instrumentation.opentelemetry.io/service.namespace: "cg-k8s-otel-o11y"
     env:
       - name: EMAIL_SERVICE_PORT
         value: "8080"
@@ -304,7 +304,7 @@ components:
     useDefault:
       env: true
     podAnnotations:
-      instrumentation.opentelemetry.io/service.namespace: "NAME_TO_REPLACE"
+      instrumentation.opentelemetry.io/service.namespace: "cg-k8s-otel-o11y"
     env:
       - name: KAFKA_SERVICE_ADDR
         value: '{{ include "otel-demo.name" . }}-kafka:9092'
@@ -329,7 +329,7 @@ components:
     service:
       port: 8080
     podAnnotations:
-      instrumentation.opentelemetry.io/service.namespace: "NAME_TO_REPLACE"
+      instrumentation.opentelemetry.io/service.namespace: "cg-k8s-otel-o11y"
     env:
       - name: FRONTEND_PORT
         value: "8080"
@@ -376,7 +376,7 @@ components:
     service:
       port: 8080
     podAnnotations:
-      instrumentation.opentelemetry.io/service.namespace: "NAME_TO_REPLACE"
+      instrumentation.opentelemetry.io/service.namespace: "cg-k8s-otel-o11y"
     env:
       - name: ENVOY_PORT
         value: "8080"
@@ -425,7 +425,7 @@ components:
     service:
       port: 8081
     podAnnotations:
-      instrumentation.opentelemetry.io/service.namespace: "NAME_TO_REPLACE"
+      instrumentation.opentelemetry.io/service.namespace: "cg-k8s-otel-o11y"
     env:
       - name: IMAGE_PROVIDER_PORT
         value: "8081"
@@ -444,7 +444,7 @@ components:
     service:
       port: 8089
     podAnnotations:
-      instrumentation.opentelemetry.io/service.namespace: "NAME_TO_REPLACE"
+      instrumentation.opentelemetry.io/service.namespace: "cg-k8s-otel-o11y"
     env:
       - name: LOCUST_WEB_PORT
         value: "8089"
@@ -479,7 +479,7 @@ components:
     service:
       port: 8080
     podAnnotations:
-      instrumentation.opentelemetry.io/service.namespace: "NAME_TO_REPLACE"
+      instrumentation.opentelemetry.io/service.namespace: "cg-k8s-otel-o11y"
     env:
       - name: PAYMENT_SERVICE_PORT
         value: "8080"
@@ -504,7 +504,7 @@ components:
     service:
       port: 8080
     podAnnotations:
-      instrumentation.opentelemetry.io/service.namespace: "NAME_TO_REPLACE"
+      instrumentation.opentelemetry.io/service.namespace: "cg-k8s-otel-o11y"
     env:
       - name: PRODUCT_CATALOG_SERVICE_PORT
         value: "8080"
@@ -525,7 +525,7 @@ components:
     service:
       port: 8080
     podAnnotations:
-      instrumentation.opentelemetry.io/service.namespace: "NAME_TO_REPLACE"
+      instrumentation.opentelemetry.io/service.namespace: "cg-k8s-otel-o11y"
     env:
       - name: QUOTE_SERVICE_PORT
         value: "8080"
@@ -548,7 +548,7 @@ components:
     service:
       port: 8080
     podAnnotations:
-      instrumentation.opentelemetry.io/service.namespace: "NAME_TO_REPLACE"
+      instrumentation.opentelemetry.io/service.namespace: "cg-k8s-otel-o11y"
     env:
       - name: RECOMMENDATION_SERVICE_PORT
         value: "8080"
@@ -575,7 +575,7 @@ components:
     service:
       port: 8080
     podAnnotations:
-      instrumentation.opentelemetry.io/service.namespace: "NAME_TO_REPLACE"
+      instrumentation.opentelemetry.io/service.namespace: "cg-k8s-otel-o11y"
     env:
       - name: SHIPPING_SERVICE_PORT
         value: "8080"
@@ -598,7 +598,7 @@ components:
     service:
       port: 8013
     podAnnotations:
-      instrumentation.opentelemetry.io/service.namespace: "NAME_TO_REPLACE"
+      instrumentation.opentelemetry.io/service.namespace: "cg-k8s-otel-o11y"
     env:
       - name: FLAGD_METRICS_EXPORTER
         value: otel
@@ -628,7 +628,7 @@ components:
       - name: controller
         value: 9093
     podAnnotations:
-      instrumentation.opentelemetry.io/service.namespace: "NAME_TO_REPLACE"
+      instrumentation.opentelemetry.io/service.namespace: "cg-k8s-otel-o11y"
     env:
       - name: KAFKA_ADVERTISED_LISTENERS
         value: 'PLAINTEXT://{{ include "otel-demo.name" . }}-kafka:9092'
@@ -649,7 +649,7 @@ components:
     useDefault:
       env: true
     podAnnotations:
-      instrumentation.opentelemetry.io/service.namespace: "NAME_TO_REPLACE"
+      instrumentation.opentelemetry.io/service.namespace: "cg-k8s-otel-o11y"
     imageOverride:
       repository: "redis"
       tag: "7.2-alpine"
